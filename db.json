@@ -1,0 +1,22 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Design dashboard",
+      "description": "Create the dashboard UI",
+      "status": "in-progress",
+      "priority": "high",
+      "dueDate": "2026-12-15",
+      "assignee": "alex-morgan"
+    },
+    {
+      "id": "2",
+      "title": "Fix login bug",
+      "description": "Resolve login validation",
+      "status": "pending",
+      "priority": "urgent",
+      "dueDate": "2026-12-12",
+      "assignee": "jamie-lee"
+    }
+  ]
+}
