@@ -13,7 +13,7 @@
       "id": "2",
       "title": "Fix login bug",
       "description": "Resolve login validation",
-      "status": "pending",
+      "status": "completed",
       "priority": "urgent",
       "dueDate": "2026-12-12",
       "assignee": "jamie-lee"

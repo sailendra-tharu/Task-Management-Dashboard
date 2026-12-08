@@ -13,9 +13,8 @@ import { useCreateTask } from "@/hooks/dashboard/UseCreateTask"
 import { useDeleteTask } from "@/hooks/dashboard/UseDeleteTask"
 import { useTasks } from "@/hooks/dashboard/UseGetTasks"
 import { useUpdateTask } from "@/hooks/dashboard/UseUpdateTask"
-import { DataTable } from "@/page/DataTable"
+import { DataTable, TaskTableSkeleton } from "@/page/DataTable"
 import { createTaskColumns } from "@/page/Columns"
-import { Spinner } from "@/components/ui/Spinner"
 import type { Task } from "@/types/Task"
 import type { CreateTaskValues } from "@/schema/Task"
 import {
@@ -203,10 +202,7 @@ function Dashboard() {
 
         <section aria-label="Tasks" className="pb-8">
           {isLoadingTasks ? (
-            <div className="flex items-center justify-center gap-3 rounded-2xl bg-white p-8 text-dashboard-muted">
-              <Spinner label="Loading tasks" className="text-violet-600" />
-              <span>Loading tasks…</span>
-            </div>
+            <TaskTableSkeleton />
           ) : hasTasksError ? (
             <p role="alert" className="rounded-2xl bg-red-50 p-8 text-center text-red-600">Could not load tasks. Make sure the API is running on port 3001.</p>
           ) : (

@@ -5,6 +5,7 @@ import type { RowData } from "@tanstack/react-table"
 import { dataTableFeatures } from "./Data"
 import { cn } from "@/lib/Utils"
 import { Button } from "@/components/ui/Button"
+import { Skeleton } from "@/components/ui/Skeleton"
 import type { DataTableProps } from "@/types/DataTable"
 
 import {
@@ -109,6 +110,28 @@ export function DataTable<TData extends RowData>({
         </div>
       </div>
 
+    </div>
+  )
+}
+
+export function TaskTableSkeleton() {
+  return (
+    <div aria-label="Loading tasks" aria-busy="true" className="overflow-hidden rounded-2xl border border-dashboard-border bg-white shadow-sm">
+      <div className="grid grid-cols-[1.25fr_1.5fr_repeat(3,minmax(7rem,1fr))_5rem] gap-5 bg-header-surface/70 px-5 py-5">
+        {Array.from({ length: 6 }, (_, index) => <Skeleton key={index} className="h-4 w-full" />)}
+      </div>
+      <div className="space-y-5 px-5 py-5">
+        {Array.from({ length: 5 }, (_, rowIndex) => (
+          <div key={rowIndex} className="grid grid-cols-[1.25fr_1.5fr_repeat(3,minmax(7rem,1fr))_5rem] items-center gap-5">
+            <Skeleton className="h-5 w-4/5" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-7 w-24 rounded-full" />
+            <Skeleton className="h-7 w-20 rounded-full" />
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-8 w-12" />
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

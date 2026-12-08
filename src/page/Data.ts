@@ -4,7 +4,7 @@ import {
   tableFeatures,
 } from "@tanstack/react-table"
 import type { Task } from "@/types/Task"
-/** Table features shared by the task columns and table renderer. */
+
 export const dataTableFeatures = tableFeatures({
   rowPaginationFeature,
   paginatedRowModel: createPaginatedRowModel(),

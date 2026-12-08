@@ -1,75 +1,43 @@
-# React + TypeScript + Vite
+# Task Management Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive task dashboard built for the Frontend Developer Technical Assessment. It supports viewing, searching, filtering, sorting, creating, editing, and deleting tasks.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19, TypeScript, Vite, and Tailwind CSS
+- TanStack Query for server state and cache invalidation
+- TanStack Table for pagination
+- React Hook Form and Zod for validated task forms
+- JSON Server as the local mock REST API
+- shadcn-style reusable UI components and Lucide icons
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. `pnpm install`
+2. `cp .env.example .env`
+3. Start the mock API in one terminal: `pnpm server`
+4. Start the app in another terminal: `pnpm dev`
 
-## Expanding the ESLint configuration
+Vite normally serves the app at `http://localhost:5173`; JSON Server runs at `http://localhost:3001`.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Commands
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+pnpm dev       # start Vite
+pnpm server    # start JSON Server on port 3001
+pnpm build     # type-check and build production assets
+pnpm lint      # run ESLint
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Implementation decisions
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- API calls live in `src/api`; TanStack Query hooks handle querying, mutations, and cache invalidation.
+- Filtering and sorting are memoized from the queried task list; TanStack Table handles pagination.
+- Search uses a 400 ms debounce. Throttling is intentionally not used: search should use the final typed value, and the app has no high-frequency event that needs rate limiting.
+- React Hook Form, Zod, and the shared `ControlledField` component provide consistent validation and accessible messages.
+- The app handles skeleton loading, empty, request-error, mutation-error, and unexpected render-error states.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Submission links
 
-```
+- Repository: https://github.com/sailendra-tharu/Task-Management-Dashboard
+- Live deployment: add the deployed application URL here before submission.
