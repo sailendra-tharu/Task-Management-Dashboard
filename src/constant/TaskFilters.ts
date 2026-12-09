@@ -24,6 +24,29 @@ export const sortOptions = [
   { value: "title", label: "Sort: title" },
 ] satisfies SelectOption[]
 
+export const taskFilterControls = [
+  {
+    key: "status",
+    ariaLabel: "Filter by status",
+    options: statusOptions,
+    className: "w-[175px]",
+  },
+  {
+    key: "priority",
+    ariaLabel: "Filter by priority",
+    options: priorityOptions,
+    className: "w-[185px]",
+  },
+  {
+    key: "sort",
+    ariaLabel: "Sort tasks",
+    options: sortOptions,
+    className: "w-[200px]",
+  },
+] as const
+
+export type TaskFilterControlKey = (typeof taskFilterControls)[number]["key"]
+
 export const priorityRank: Record<TaskPriority, number> = {
   low: 1,
   medium: 2,

@@ -29,6 +29,21 @@ pnpm build     # type-check and build production assets
 pnpm lint      # run ESLint
 ```
 
+## Deploy to Netlify
+
+The repository includes a Netlify Function at `netlify/functions/tasks.ts`.
+It provides the task API at `/api/tasks` and stores task changes in Netlify
+Blobs. On its first request, it seeds the store with the tasks in `db.json`.
+
+In Netlify, set the following environment variable, then redeploy:
+
+```bash
+VITE_TASKS_API_URL=/api
+```
+
+Use `pnpm build` as the build command and `dist` as the publish directory.
+Do not use `http://localhost:3001` for the Netlify environment variable.
+
 ## Implementation decisions
 
 - API calls live in `src/api`; TanStack Query hooks handle querying, mutations, and cache invalidation.

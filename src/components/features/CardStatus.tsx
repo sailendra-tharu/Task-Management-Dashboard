@@ -1,5 +1,6 @@
 
 import { Card, CardContent } from "@/components/ui/Card";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { Text } from "@/components/features/Text";
 import type { StatCardProps } from "@/types/Components";
 
@@ -33,6 +34,20 @@ export default function StatCard({
         >
           {value}
         </Text>
+      </CardContent>
+    </Card>
+  );
+}
+
+export function StatCardSkeleton() {
+  return (
+    <Card aria-hidden="true" className="rounded-2xl border border-slate-100 bg-white shadow-none">
+      <CardContent className="text-left">
+        <div className="flex items-start justify-between">
+          <Skeleton className="h-5 w-24" />
+          <Skeleton className="size-11 rounded-xl" />
+        </div>
+        <Skeleton className="mt-4 h-10 w-14" />
       </CardContent>
     </Card>
   );

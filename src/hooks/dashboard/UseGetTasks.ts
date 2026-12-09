@@ -6,5 +6,6 @@ export function useTasks() {
   return useQuery({
     queryKey: tasksQueryKey,
     queryFn: getTasks,
+    meta: { showErrorToast: false },
   })
 }

@@ -28,7 +28,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
   return (
     <div
       role={isSuccess ? "status" : "alert"}
-      aria-live="polite"
+      aria-live={isSuccess ? "polite" : "assertive"}
       className={`fixed right-4 top-4 z-[60] flex w-[calc(100%-2rem)] max-w-sm items-center gap-3 rounded-xl border p-4 text-left shadow-lg sm:right-6 sm:top-6 ${
         isSuccess
           ? "border-emerald-200 bg-emerald-50 text-emerald-900"
