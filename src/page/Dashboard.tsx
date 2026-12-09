@@ -1,4 +1,3 @@
-
 import { useCallback, useMemo, useState } from "react"
 import { Header } from "@/components/features/Header"
 import { useDebounce } from "@/components/features/Debounce"
@@ -15,7 +14,16 @@ import { useTasks } from "@/hooks/dashboard/UseGetTasks"
 import { useUpdateTask } from "@/hooks/dashboard/UseUpdateTask"
 import { DataTable } from "@/page/DataTable"
 import { createTaskColumns } from "@/page/Columns"
-import { Spinner } from "@/components/ui/Spinner"
+import { Skeleton } from "@/components/ui/Skeleton"
+import { Button } from "@/components/ui/Button"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/Table"
 import type { Task } from "@/types/Task"
 import type { CreateTaskValues } from "@/schema/Task"
 import {
@@ -25,6 +33,7 @@ import {
   statusOptions,
 } from "@/constant/TaskFilters"
 import { CheckCircle2, CircleDashed, Clock3, ListTodo } from "lucide-react"
+import { motion } from "framer-motion"
 
 function Dashboard() {
   const [search, setSearch] = useState("")
@@ -37,7 +46,13 @@ function Dashboard() {
   const [taskBeingEdited, setTaskBeingEdited] = useState<Task | null>(null)
   const [toast, setToast] = useState<ToastMessage | null>(null)
 
-  const { data: taskList = [], isLoading: isLoadingTasks, isError: hasTasksError } = useTasks()
+  const {
+    data: taskList = [],
+    isLoading: isLoadingTasks,
+    isError: hasTasksError,
+    isFetching: isFetchingTasks,
+    refetch: refetchTasks,
+  } = useTasks()
   const createTaskMutation = useCreateTask()
   const deleteTaskMutation = useDeleteTask()
   const updateTaskMutation = useUpdateTask()
@@ -92,9 +107,10 @@ function Dashboard() {
         await createTaskMutation.mutateAsync(values)
         showToast("Task created successfully.", "success")
       }
-    } catch {
-      showToast("Couldn't save the task. Please try again.", "error")
-      throw new Error("Task save failed.")
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Couldn't save the task. Please try again."
+      showToast(message, "error")
+      throw new Error("Task save failed.", { cause: error })
     }
   }
 
@@ -102,11 +118,20 @@ function Dashboard() {
     try {
       await deleteTaskMutation.mutateAsync(task.id)
       setTaskToDelete(null)
-      showToast("Task deleted successfully.", "error")
-    } catch {
-      showToast("Couldn't delete the task. Please try again.", "error")
-      throw new Error("Task deletion failed.")
+      showToast("Task deleted successfully.", "success")
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Couldn't delete the task. Please try again."
+      showToast(message, "error")
+      throw new Error("Task deletion failed.", { cause: error })
     }
+  }
+
+  const toggleTheme = () => {
+    document.documentElement.classList.toggle("dark")
+  }
+
+  const showNotifications = () => {
+    showToast("You're all caught up — no new notifications.", "success")
   }
 
   const taskColumns = useMemo(
@@ -146,25 +171,55 @@ function Dashboard() {
   ]
 
   return (
-    <main className="min-h-screen pt-[70px]">
+    <motion.main
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.35 }}
+      className="min-h-screen pt-[70px]"
+    >
       <Toast toast={toast} onDismiss={dismissToast} />
-      <Header />
+      <Header
+        onThemeToggle={toggleTheme}
+        onNotificationsClick={showNotifications}
+      />
       <div className="px-6">
         <DashboardTitle onAddTask={openCreateTaskModal} />
         <section
           aria-label="Task statistics"
           className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {taskStats.map((stat) => (
-            <StatCard key={stat.title} {...stat} />
-          ))}
+          {isLoadingTasks ? (
+            Array.from({ length: 4 }).map((_, index) => (
+              <div
+                key={`stat-skeleton-${index}`}
+                aria-hidden="true"
+                className="rounded-2xl border border-slate-100 bg-white px-6 py-5 shadow-none"
+              >
+                <div className="flex items-start justify-between">
+                  <Skeleton className="h-5 w-24" />
+                  <Skeleton className="h-11 w-11 rounded-xl" />
+                </div>
+                <Skeleton className="mt-4 h-9 w-16" />
+              </div>
+            ))
+          ) : (
+            taskStats.map((stat, index) => (
+              <motion.div
+                key={stat.title}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: index * 0.08 }}
+              >
+                <StatCard {...stat} />
+              </motion.div>
+            ))
+          )}
         </section>
-        <section
+        <motion.section
           aria-label="Search tasks"
-          data-search-query={debouncedSearch}
-          data-status-filter={status}
-          data-priority-filter={priority}
-          data-sort={sort}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.18 }}
           className="mt-4 mb-8 flex flex-col gap-4 rounded-2xl bg-white/80 px-5 py-5 shadow-sm lg:flex-row lg:items-center lg:justify-between lg:px-8"
         >
           <div className="min-w-0 flex-1">
@@ -199,24 +254,78 @@ function Dashboard() {
               className="w-[200px]"
             />
           </div>
-        </section>
+        </motion.section>
 
-        <section aria-label="Tasks" className="pb-8">
+        <motion.section
+          aria-label="Tasks"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.26 }}
+          className="pb-8"
+        >
           {isLoadingTasks ? (
-            <div className="flex items-center justify-center gap-3 rounded-2xl bg-white p-8 text-dashboard-muted">
-              <Spinner label="Loading tasks" className="text-violet-600" />
-              <span>Loading tasks…</span>
+            <div
+              role="status"
+              aria-label="Loading tasks"
+              className="overflow-hidden rounded-2xl border border-dashboard-border bg-white shadow-sm"
+            >
+              <span className="sr-only">Loading tasks…</span>
+              <Table className="text-left">
+                <TableHeader className="bg-header-surface/70 [&_tr]:bg-header-surface/70">
+                  <TableRow>
+                    {["Title", "Description", "Status", "Priority", "Assignee", "Due date", "Actions"].map((column) => (
+                      <TableHead
+                        key={column}
+                        className="h-14 px-5 text-sm font-semibold text-dashboard-muted"
+                      >
+                        {column}
+                      </TableHead>
+                    ))}
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {Array.from({ length: 5 }).map((_, rowIndex) => (
+                    <TableRow key={`task-skeleton-${rowIndex}`} className="border-dashboard-border">
+                      <TableCell className="px-5 py-4"><Skeleton className="h-4 w-32" /></TableCell>
+                      <TableCell className="px-5 py-4"><Skeleton className="h-4 w-44" /></TableCell>
+                      <TableCell className="px-5 py-4"><Skeleton className="h-6 w-24 rounded-full" /></TableCell>
+                      <TableCell className="px-5 py-4"><Skeleton className="h-6 w-20 rounded-full" /></TableCell>
+                      <TableCell className="px-5 py-4"><Skeleton className="h-8 w-16" /></TableCell>
+                      <TableCell className="px-5 py-4"><Skeleton className="h-4 w-28" /></TableCell>
+                      <TableCell className="px-5 py-4"><Skeleton className="h-8 w-16" /></TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              <div className="flex items-center justify-between border-t border-dashboard-border px-5 py-4">
+                <Skeleton className="h-4 w-40" />
+                <Skeleton className="h-8 w-48" />
+              </div>
             </div>
           ) : hasTasksError ? (
-            <p role="alert" className="rounded-2xl bg-red-50 p-8 text-center text-red-600">Could not load tasks. Make sure the API is running on port 3001.</p>
+            <div role="alert" className="flex flex-col items-center gap-4 rounded-2xl bg-red-50 p-8 text-center text-red-700">
+              <p>Could not load tasks. Make sure the API is running and configured.</p>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => void refetchTasks()}
+                disabled={isFetchingTasks}
+                className="border-red-200 bg-white text-red-700 hover:bg-red-100"
+              >
+                {isFetchingTasks ? "Retrying..." : "Retry"}
+              </Button>
+            </div>
           ) : (
             <DataTable
               columns={taskColumns}
               data={filteredTasks}
+              emptyTitle={taskList.length === 0 ? "No tasks yet" : "No matching tasks"}
+              emptyDescription={taskList.length === 0 ? "Create your first task to get started." : "Try changing your search or filters."}
+              onCreate={taskList.length === 0 ? openCreateTaskModal : undefined}
               getRowClassName={(task) => task.selected ? "bg-violet-50 hover:bg-violet-50" : ""}
             />
           )}
-        </section>
+        </motion.section>
         <CreateTaskModal
           open={isTaskModalOpen}
           mode={taskBeingEdited ? "edit" : "create"}
@@ -236,7 +345,7 @@ function Dashboard() {
           isDeleting={deleteTaskMutation.isPending}
         />
       </div>
-    </main>
+    </motion.main>
   )
 }
 

@@ -7,6 +7,7 @@
       "status": "in-progress",
       "priority": "high",
       "dueDate": "2026-12-15",
+      "createdAt": "2026-12-01T09:00:00.000Z",
       "assignee": "alex-morgan"
     },
     {
@@ -16,6 +17,7 @@
       "status": "pending",
       "priority": "urgent",
       "dueDate": "2026-12-12",
+      "createdAt": "2026-12-02T09:00:00.000Z",
       "assignee": "jamie-lee"
     }
   ]

@@ -1,75 +1,70 @@
-# React + TypeScript + Vite
+# TaskFlow Task Management Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive task management dashboard built with React, TypeScript, Vite, TanStack Query/Table, React Hook Form, Zod, Tailwind CSS, shadcn-style components, and Framer Motion.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Create, edit and delete tasks
+- Search task titles with debounced input
+- Filter by status and priority
+- Sort by due date, created date, priority or title
+- Client-side pagination
+- Loading skeletons, empty states, API errors and success notifications
+- Form validation and API error feedback
+- Responsive and animated UI
+- React Suspense and application Error Boundary
 
-## React Compiler
+## Prerequisites
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 20+
+- pnpm 10+
 
-## Expanding the ESLint configuration
+## Setup
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+pnpm install
+cp .env.example .env
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Set `VITE_TASKS_API_URL` in `.env`:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```dotenv
+VITE_TASKS_API_URL=http://localhost:3001
 ```
+
+## Run locally
+
+Start the JSON Server API:
+
+```bash
+pnpm server
+```
+
+Start the frontend in another terminal:
+
+```bash
+pnpm dev
+```
+
+The frontend uses Vite's default port, usually `http://localhost:5173`, and the API uses port `3001`.
+
+## Verification
+
+```bash
+pnpm test
+pnpm lint
+pnpm build
+```
+
+## Project structure
+
+- `src/api` — API requests
+- `src/hooks` — TanStack Query hooks
+- `src/components` — reusable UI and feature components
+- `src/page` — dashboard, table and columns
+- `src/schema` — Zod form schemas
+- `backend/db.json` — local JSON Server database
+
+## Deployment
+
+Deploy the frontend with a Vite-compatible host and set `VITE_TASKS_API_URL` to the deployed JSON Server URL. The backend package in `backend/` starts JSON Server using the `PORT` environment variable.

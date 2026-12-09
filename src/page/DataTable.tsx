@@ -1,6 +1,7 @@
 import { useTable } from "@tanstack/react-table"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import type { RowData } from "@tanstack/react-table"
+import { useEffect } from "react"
 
 import { dataTableFeatures } from "./Data"
 import { cn } from "@/lib/Utils"
@@ -20,6 +21,9 @@ export function DataTable<TData extends RowData>({
   columns,
   data,
   getRowClassName,
+  emptyTitle = "No results",
+  emptyDescription = "Try changing your search or filters.",
+  onCreate,
 }: DataTableProps<TData>) {
 
   const table = useTable({
@@ -35,6 +39,10 @@ export function DataTable<TData extends RowData>({
   const rowCount = table.getRowCount()
   const firstRow = rowCount === 0 ? 0 : pagination.pageIndex * pagination.pageSize + 1
   const lastRow = Math.min(firstRow + pagination.pageSize - 1, rowCount)
+
+  useEffect(() => {
+    table.setPageIndex(0)
+  }, [data, table])
 
   return (
     <div className="overflow-hidden rounded-2xl border border-dashboard-border bg-white shadow-sm">
@@ -69,9 +77,17 @@ export function DataTable<TData extends RowData>({
             <TableRow>
               <TableCell
                 colSpan={columns.length}
-                className="h-24 text-center text-dashboard-muted"
+                className="h-48 text-center"
               >
-                No results.
+                <div className="flex flex-col items-center justify-center gap-2 py-6">
+                  <p className="font-semibold text-dashboard-title">{emptyTitle}</p>
+                  <p className="text-sm text-dashboard-muted">{emptyDescription}</p>
+                  {onCreate && (
+                    <Button type="button" onClick={onCreate} className="mt-2 bg-violet-700 text-white hover:bg-violet-800">
+                      Create a task
+                    </Button>
+                  )}
+                </div>
               </TableCell>
             </TableRow>
           )}

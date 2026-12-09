@@ -27,8 +27,8 @@ export function DeleteTaskModal({
     setDeleteError("")
     try {
       await onConfirm(task)
-    } catch {
-      setDeleteError("Couldn't delete this task. Check your connection and try again.")
+    } catch (error) {
+      setDeleteError(error instanceof Error ? error.message : "Couldn't delete this task. Check your connection and try again.")
     }
   }
 

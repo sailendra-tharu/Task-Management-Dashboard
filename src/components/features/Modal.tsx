@@ -97,8 +97,8 @@ export function CreateTaskModal({
       await onSubmit?.(values)
       form.reset()
       close()
-    } catch {
-      setSubmitError("Couldn't save your task. Check your connection and try again.")
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Couldn't save your task. Check your connection and try again.")
     }
   }
 

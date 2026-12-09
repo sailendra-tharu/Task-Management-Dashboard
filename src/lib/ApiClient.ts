@@ -18,10 +18,22 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   })
 
   if (!response.ok) {
-    throw new ApiClientError(
-      `Request failed with status ${response.status}.`,
-      response.status,
-    )
+    let message = `Request failed with status ${response.status}.`
+
+    try {
+      const contentType = response.headers.get("content-type") ?? ""
+      if (contentType.includes("application/json")) {
+        const body = await response.json() as { message?: string; error?: string }
+        message = body.message || body.error || message
+      } else {
+        const body = await response.text()
+        if (body.trim()) message = body.trim()
+      }
+    } catch {
+      // Keep the status-based fallback message.
+    }
+
+    throw new ApiClientError(message, response.status)
   }
 
   if (response.status === 204) {

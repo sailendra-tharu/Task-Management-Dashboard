@@ -75,6 +75,29 @@ export const createTaskColumns = (
     cell: ({ row }) => new Intl.DateTimeFormat("en", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(`${row.original.dueDate}T00:00:00`)),
   },
   {
+    accessorKey: "assignees",
+    header: "Assignee",
+    cell: ({ row }) => (
+      <div className="min-w-[140px]">
+        {row.original.assignees.length ? (
+          <div className="flex -space-x-2">
+            {row.original.assignees.slice(0, 3).map((assignee) => (
+              <span
+                key={assignee}
+                title={assignee}
+                className="inline-flex size-8 items-center justify-center rounded-full border-2 border-white bg-violet-100 text-xs font-semibold text-violet-700"
+              >
+                {assignee.split("-").map((part) => part[0]).join("").toUpperCase()}
+              </span>
+            ))}
+          </div>
+        ) : (
+          <span className="text-dashboard-muted">Unassigned</span>
+        )}
+      </div>
+    ),
+  },
+  {
     id: "actions",
     header: "Actions",
     cell: ({ row }) => (

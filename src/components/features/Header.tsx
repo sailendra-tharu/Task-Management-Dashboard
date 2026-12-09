@@ -1,5 +1,5 @@
-
 import { Bell, Check, Moon } from "lucide-react";
+import { motion } from "framer-motion";
 
 import { Text } from "@/components/features/Text";
 import { Button } from "@/components/ui/Button";
@@ -11,7 +11,12 @@ export function Header({
   onNotificationsClick,
 }: HeaderProps) {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex h-[70px] w-full items-center justify-between border-b border-purple-100 bg-header-surface px-5">
+    <motion.header
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
+      className="fixed inset-x-0 top-0 z-50 flex h-[70px] w-full items-center justify-between border-b border-purple-100 bg-header-surface px-5"
+    >
       <div className="flex items-center gap-3">
         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-700 text-white">
           <Check size={25} strokeWidth={2.5} />
@@ -61,6 +66,6 @@ export function Header({
           <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-green-500" />
         </Button>
       </div>
-    </header>
+    </motion.header>
   );
 }

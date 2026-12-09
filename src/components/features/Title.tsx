@@ -1,11 +1,16 @@
-
 import { Text } from "@/components/features/Text";
 import { Button } from "@/components/ui/Button";
 import type { DashboardTitleProps } from "@/types/Components";
+import { motion } from "framer-motion";
 
 const DashboardTitle = ({ onAddTask }: DashboardTitleProps) => {
   return (
-    <section className="flex w-full flex-col gap-5 py-8 sm:flex-row sm:items-end sm:justify-between">
+    <motion.section
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: 0.08 }}
+      className="flex w-full flex-col gap-5 py-8 sm:flex-row sm:items-end sm:justify-between"
+    >
 
       {/* Dashboard Title */}
       <div className="flex flex-col items-start gap-2">
@@ -39,7 +44,7 @@ const DashboardTitle = ({ onAddTask }: DashboardTitleProps) => {
         </Button>
 
       </div>
-    </section>
+    </motion.section>
   );
 };
 
